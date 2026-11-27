@@ -1,0 +1,21 @@
+{
+  "name": "Steam Deck OLED - Interactive 3D Showcase",
+  "short_name": "3Deck",
+  "description": "Interactive 3D WebGL showcase of the Steam Deck OLED built with Three.js and Web Audio API.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon-192x192.png?v=9",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.png?v=9",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

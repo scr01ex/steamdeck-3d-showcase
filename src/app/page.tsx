@@ -58,6 +58,26 @@ export default function Home() {
         />
       </div>
 
+      {/* Semantic summary for search engine crawlers and screen readers */}
+      <section className="sr-only" aria-label="Steam Deck OLED 3D Showcase Overview">
+        <h1>Steam Deck OLED — Interactive 3D Showcase</h1>
+        <p>
+          Explore the Steam Deck OLED industrial design and hardware architecture in real-time 3D
+          directly in your browser, built with Next.js, Three.js, React Three Fiber, and procedural
+          Web Audio API.
+        </p>
+        <ul>
+          <li>Real-time 3D inspection with PBR materials and dynamic Ambilight bounce lighting</li>
+          <li>Interactive OLED vs LCD split comparison slider contrasting pure blacks against LCD backlight bleed</li>
+          <li>7.4-inch 90Hz HDR OLED screen versus legacy 7.0-inch LCD bezel size overlay</li>
+          <li>Interactive 3D orbital ring of 120 Steam Deck Verified games</li>
+          <li>Hardware specifications roadmap: custom 6nm AMD APU, Wi-Fi 6E, and up to 12 hours of battery life</li>
+        </ul>
+        <a href="https://github.com/scr01ex/steamdeck-3d-showcase">
+          View open-source repository on GitHub
+        </a>
+      </section>
+
       {/* 3D Scene contains internal ScrollControls */}
       <div className="fixed inset-0 w-full h-screen h-[100dvh] z-10">
         <Scene />

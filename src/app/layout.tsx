@@ -15,6 +15,29 @@ export const viewport: Viewport = {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://3deck.dev";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Steam Deck OLED - Interactive 3D Showcase",
+  url: siteUrl,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires WebGL2",
+  description:
+    'Explore the Steam Deck OLED in real-time 3D. Compare the 7.4" 90Hz HDR OLED display against LCD, spin through 120 verified games in a 3D ring, and inspect internal hardware specs.',
+  author: {
+    "@type": "Person",
+    name: "Maksim Yaletski",
+    url: "https://github.com/scr01ex",
+  },
+  image: `${siteUrl}/og-image.png?v=2`,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -68,21 +91,24 @@ export const metadata: Metadata = {
     title: "Steam Deck OLED - Interactive 3D Showcase",
     description: "Explore the Steam Deck OLED in real-time 3D. 7.4\" 90Hz HDR display, custom 6nm AMD APU, and up to 12 hours of battery life.",
     images: [`${siteUrl}/og-image.png?v=2`],
-    creator: "@OnDeck",
-    site: "@OnDeck",
   },
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon-32x32.png?v=8", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=8", sizes: "16x16", type: "image/png" },
-      { url: "/favicon.ico?v=8", sizes: "any" },
+      { url: "/icon.svg?v=9", type: "image/svg+xml" },
+      { url: "/favicon-48x48.png?v=9", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png?v=9", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192x192.png?v=9", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-32x32.png?v=9", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=9", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico?v=9", sizes: "48x48 32x32 16x16" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png?v=8", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: ["/favicon.ico?v=8"],
+    shortcut: ["/favicon.ico?v=9"],
     other: [
-      { rel: "mask-icon", url: "/safari-pinned-tab.svg?v=8", color: "#FF5A36" },
+      { rel: "mask-icon", url: "/safari-pinned-tab.svg?v=9", color: "#FF5A36" },
     ],
   },
   robots: {
@@ -108,7 +134,7 @@ export default function RootLayout({
       <head>
         <link
           rel="mask-icon"
-          href="/safari-pinned-tab.svg?v=8"
+          href="/safari-pinned-tab.svg?v=9"
           color="#FF5A36"
         />
         <link
@@ -117,6 +143,10 @@ export default function RootLayout({
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col">
